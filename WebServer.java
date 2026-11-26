@@ -23,7 +23,10 @@ public class WebServer {
         CarbonEmissionCalculator.fuelTypes.add(new FuelType("Petrol", 2.31));
         CarbonEmissionCalculator.fuelTypes.add(new FuelType("Diesel", 2.68));
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        // হোস্টিং সাইট PORT দিলে সেটা নেবে, না দিলে 8080
+        String portEnv = System.getenv("PORT");
+        int port = (portEnv != null) ? Integer.parseInt(portEnv) : 8080;
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         // HTML আর CSS ফাইল দেখানোর অংশ
         server.createContext("/", exchange -> {
@@ -83,10 +86,10 @@ public class WebServer {
                 }
 
                 VehicleComponent fuel = CarbonEmissionCalculator.fuelTypes.get(fuelChoice - 1);
-                double kmPerLitre = 12.0;                       // average car: 12 km per litre
-double litres = distance / kmPerLitre;          // fuel used for the trip
-double ageFactor = 1 + 0.02 * age.getAgeInYears(); // older engine = slightly more emission
-double emission = litres * fuel.calculateEmissionFactor() * ageFactor;
+                double kmPerLitre = 12.0;
+                double litres = distance / kmPerLitre;
+                double ageFactor = 1 + 0.02 * age.getAgeInYears();
+                double emission = litres * fuel.calculateEmissionFactor() * ageFactor;
 
                 CarbonEmissionCalculator.userCalculations.put(name, "Emission: " + emission + " kg CO2");
 
@@ -110,7 +113,7 @@ double emission = litres * fuel.calculateEmissionFactor() * ageFactor;
         });
 
         server.start();
-        System.out.println("Server running at http://localhost:8080");
+        System.out.println("Server running on port " + port);
     }
 
     // রেজাল্ট পেজ বানায়, একই style.css ব্যবহার করে
