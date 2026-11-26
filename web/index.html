@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Emission Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Carbon Emission Calculator</h1>
+    <p class="subtitle">Estimate the CO₂ emission of your trip</p>
+
+    <form action="/calculate" method="post">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="engine">Engine type</label>
+      <select id="engine" name="engine">
+        <option value="1">1st Category</option>
+        <option value="2">2nd Category</option>
+        <option value="3">3rd Category</option>
+        <option value="4">4th Category</option>
+        <option value="5">5th Category</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="years">Age (years)</label>
+          <input type="number" id="years" name="years" min="1" value="1" required>
+        </div>
+        <div>
+          <label for="months">Extra months</label>
+          <input type="number" id="months" name="months" min="0" max="11" value="0" required>
+        </div>
+      </div>
+
+      <label for="fuel">Fuel type</label>
+      <select id="fuel" name="fuel">
+        <option value="1">Petrol (2.31)</option>
+        <option value="2">Diesel (2.68)</option>
+      </select>
+
+      <label for="distance">Distance traveled (km)</label>
+      <input type="number" id="distance" name="distance" min="0" step="0.1" required>
+
+      <button type="submit">Calculate</button>
+    </form>
+  </div>
+</body>
+</html>

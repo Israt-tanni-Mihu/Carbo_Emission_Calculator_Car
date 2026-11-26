@@ -1,0 +1,3 @@
+interface EmissionCalculate {
+    double calculateEmissionFactor();
+}
